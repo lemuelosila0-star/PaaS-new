@@ -1,16 +1,13 @@
 const express = require('express');
 const app = express();
 
-// Kailangan ito para mabasa ang form submission sa POST /tasks
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
-// Environment Variables (Galing sa Render Dashboard)
 const PORT = process.env.PORT || 3000;
 const STUDENT_OWNER = process.env.STUDENT_OWNER || 'Local Student';
 const APP_ENV = process.env.APP_ENV || 'Development';
 
-// Sample initial tasks array
 let tasks = [
   { id: 1, title: 'Initialize Cloud Repository', status: 'Completed' }
 ];
